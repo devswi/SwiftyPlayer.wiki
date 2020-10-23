@@ -12,6 +12,23 @@ let player = Player()
 let player = VideoPlayer()
 ```
 
+`VideoPlayer` is a subclass of `Player`, `VideoPlayer` will monitor when the application enters the foreground and exits from the background. Support background video playback, just use `isBackgroundPlaybackSupported`.
+
+In addition, `VideoPlayer` also provides videoGravity to set the video's stretching mode. The attribute value is mapped with `AVLayerVideoGravity`, and the naming and function are consistent.
+
+``` Swift
+extension VideoPlayerGravity {
+    /// Preserve aspect ratio; fit within layer bounds.
+    public static let resizeAspect = VideoPlayerGravity(rawValue: AVLayerVideoGravity.resizeAspect.rawValue)
+
+    /// Preserve aspect ratio; fill layer bounds.
+    public static let resizeAspectFill = VideoPlayerGravity(rawValue: AVLayerVideoGravity.resizeAspectFill.rawValue)
+
+    /// Stretch to fill layer bounds.
+    public static let resize = VideoPlayerGravity(rawValue: AVLayerVideoGravity.resize.rawValue)
+}
+```
+
 ## Playback with a `URL`
 
 ``` Swift
@@ -71,11 +88,71 @@ public enum PlayerState {
 func player(_ player: Player, willStartPlaying item: PlayableItem)
 ```
 
+3. This method is called when an error occurred during AudioSession setup.
 
+``` Swift
+func player(_ player: Player, setAudioSessionErrorOccured error: Error?)
+```
 
+4. This method is called a regular time interval while playing.
 
+``` Swift
+func player(_ player: Player, didUpdateProgressionTo time: TimeInterval, percentageRead: Float)
+```
 
+5. This method gets called when the current item duration has been found.
 
+``` Swift
+func player(_ player: Player, didFindDuration duration: TimeInterval, for item: PlayableItem)
+```
 
+6. This methods gets called before duration gets updated with discovered metadata.
 
+``` Swift
+func player(_ player: Player, didUpdateEmptyMetadataOn item: PlayableItem, withData data: Metadata)
+```
 
+7. This method gets called while the player is loading the file
+
+``` Swift
+func player(_ player: Player, didLoad range: TimeRange, for item: PlayableItem)
+```
+
+8. This methods gets called when the resource playback ends.
+
+``` Swift
+func player(_ player: Player, didEndedPlaying item: PlayableItem)
+```
+
+## PlayerAudioSession
+
+`PlayerAudioSession` is used to set AVAudioSession.Category. `Player` provides `setCategory(_:, mode:, options:, notifyOtherOnDeactivation:)`, this method does not take effect immediately, but is set before the resource is played.
+
+```
+public func setCategory(
+    _ category: PlayerAudioSession.Category,
+    mode: PlayerAudioSession.Mode = .default,
+    options: PlayerAudioSession.CategoryOptions = [],
+    notifyOthersOnDeactivation: Bool = true
+)
+```
+
+`PlayerAudioSession.Category`/`PlayerAudioSession.Mode`/`PlayerAudioSession.CategoryOptions` are mapped to the attribute of the same name of AVAudioSession.
+
+## MPRemoteCommandCenter
+
+`Player` implements `playCommand`/`pauseCommand`/`previousTrackCommand`/`nextTrackCommand`/`stopCommand`/`changePlaybackPositionCommand` by default. If you don's need these default implementations, you turn oof unnecessary commands by setting the Player's `remoteCommandOptions` property.
+
+``` Swift
+/// Only need two commands: playCommand and pauseCommand 
+player.remoteCommandOptions = [
+    .play,
+    .pause,
+]
+```
+
+## Loop mode
+
+You can modify the player's `var mode: Player.Mode` property to set the player's loop mode. `Player.Mode` has four types, `.normal`/`.shuffle`/`.repeat`/`.repeatAll`.
+
+> After a video/audio ends, `autoPlayNextWhilePlayingEnded` property will indicate whether to automatically play the next one.
