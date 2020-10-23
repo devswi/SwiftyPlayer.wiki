@@ -59,8 +59,8 @@ $ carthage update SwiftyPlayer --platform iOS
 
 At last, you need to set up your Xcode project manually to add the SwiftyPlayer framework:
 
- 1. On your application targets` "General" settings tab, in the "Linked Frameworks and Libraries" section, drag and drop `SwiftyPlayer.framework` from the Carthage/Build folder on disk.
- 2. On your application targets` "Build Phases" settings tab, click the "+" icon and choose "New Run Script Phase". Create a Run Script with the following content:
+ 1. On your application targets "General" settings tab, in the "Linked Frameworks and Libraries" section, drag and drop `SwiftyPlayer.framework` from the Carthage/Build folder on disk.
+ 2. On your application targets "Build Phases" settings tab, click the "+" icon and choose "New Run Script Phase". Create a Run Script with the following content:
 
 ``` 
 /usr/local/bin/carthage copy-frameworks 
