@@ -10,7 +10,7 @@ SwiftyPlayer supports from Swift 5.0.
 
 [CocoaPods](https://cocoapods.org/) is a dependency manager for Cocoa projects. You can install it with the following command:
 
-``` ruby
+``` shell
 $ gem install cocoapods
 ```
 
@@ -30,7 +30,7 @@ end
 
 Then, run the following command:
 
-``` ruby
+``` shell
 $ pod install 
 ```
 
