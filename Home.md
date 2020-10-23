@@ -7,4 +7,4 @@ SwiftyPlayer is an audio and video playback component written in Swift, based on
 
 ## Information
 
-* [Change Log](https://github.com/shiwei93/SwiftyPlayer/blob/develop/CHANGELOG.md)
+* [Change Log](https://github.com/shiwei93/SwiftyPlayer/wiki/Change-Log)
