@@ -46,11 +46,11 @@ let newQuality = PlayableQuality(rawValue: newValue)
 
 SwiftyPlayer uses PlayerDelegate to callback player events, the following delegate methods are defined in `PlayerDelegate`.
 
+1. This method is called when the player changes its state.
+
 ``` Swift
 func player(_ player: Player, didChangeStateFrom from: PlayerState, to state: PlayerState)
 ```
-
-When the player changes its state this `delegate` method will be called.
 
 `PlayerState` defines the following player state:
 
@@ -63,6 +63,12 @@ public enum PlayerState {
     case waitingForConnection
     case failed(PlayerError)
 }
+```
+
+2. This method is called when the player is about to start playing a new item.
+
+``` Swift
+func player(_ player: Player, willStartPlaying item: PlayableItem)
 ```
 
 
