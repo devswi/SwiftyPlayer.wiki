@@ -128,7 +128,7 @@ func player(_ player: Player, didEndedPlaying item: PlayableItem)
 
 `PlayerAudioSession` is used to set AVAudioSession.Category. `Player` provides `setCategory(_:, mode:, options:, notifyOtherOnDeactivation:)`, this method does not take effect immediately, but is set before the resource is played.
 
-```
+``` Swift
 public func setCategory(
     _ category: PlayerAudioSession.Category,
     mode: PlayerAudioSession.Mode = .default,
