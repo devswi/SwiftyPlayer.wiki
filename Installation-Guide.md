@@ -66,5 +66,34 @@ At last, you need to set up your Xcode project manually to add the SwiftyPlayer 
 /usr/local/bin/carthage copy-frameworks 
 ```
  
- 3. 
+ 3. Add the paths to the frameworks you want to use under “Input Files”:
 
+```
+$(SRCROOT)/Carthage/Build/iOS/SwiftyPlayer.framework
+```
+
+ 4. Add the paths to the copied frameworks to the “Output Files”:
+
+```
+$(BUILT_PRODUCTS_DIR)/$(FRAMEWORKS_FOLDER_PATH)/SwiftyPlayer.framework
+```
+
+### Swift Package Manager
+
+From Xcode 11, you can use [Swift Package Manager](https://swift.org/package-manager/) to add SwiftyPlayer to your project.
+
+ 1. Select File > Swift Packages > Add Package Dependency. Enter https://github.com/shiwei93/SwiftyPlayer.git in the "Choose Package Repository" dialog.
+ 2. In the next page, specify the version resolving rule as "Up to Next Major" with "1.0.0" as its earliest version.
+ 3. After Xcode checking out the source and resolving the version, you can choose the "SwiftyPlayer" library and add it to your app target.
+
+## Next
+
+After installation, you could import SwiftyPlayer to your project by adding this:
+
+``` Swift
+import SwiftyPlayer
+```
+
+to the files in which you want to use SwiftyPlayer.
+
+Once you prepared, continue to have a look at the [Cheat Sheet](https://github.com/shiwei93/SwiftyPlayer/wiki/Cheat-Sheet) to see how to use SwiftyPlayer.
