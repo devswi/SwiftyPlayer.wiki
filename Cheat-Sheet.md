@@ -63,7 +63,7 @@ let newQuality = PlayableQuality(rawValue: newValue)
 
 SwiftyPlayer uses PlayerDelegate to callback player events, the following delegate methods are defined in `PlayerDelegate`.
 
-1. This method is called when the player changes its state.
+1. This method gets called when the player changes its state.
 
 ``` Swift
 func player(_ player: Player, didChangeStateFrom from: PlayerState, to state: PlayerState)
@@ -82,19 +82,19 @@ public enum PlayerState {
 }
 ```
 
-2. This method is called when the player is about to start playing a new item.
+2. This method gets called when the player is about to start playing a new item.
 
 ``` Swift
 func player(_ player: Player, willStartPlaying item: PlayableItem)
 ```
 
-3. This method is called when an error occurred during AudioSession setup.
+3. This method gets called when an error occurred during AudioSession setup.
 
 ``` Swift
 func player(_ player: Player, setAudioSessionErrorOccured error: Error?)
 ```
 
-4. This method is called a regular time interval while playing.
+4. This method gets called a regular time interval while playing.
 
 ``` Swift
 func player(_ player: Player, didUpdateProgressionTo time: TimeInterval, percentageRead: Float)
@@ -144,7 +144,7 @@ public func setCategory(
 `Player` implements `playCommand`/`pauseCommand`/`previousTrackCommand`/`nextTrackCommand`/`stopCommand`/`changePlaybackPositionCommand` by default. If you don's need these default implementations, you turn oof unnecessary commands by setting the Player's `remoteCommandOptions` property.
 
 ``` Swift
-/// Only need two commands: playCommand and pauseCommand 
+/// For example, if you just need two commands like playCommand and pauseCommand 
 player.remoteCommandOptions = [
     .play,
     .pause,
@@ -155,4 +155,4 @@ player.remoteCommandOptions = [
 
 You can modify the player's `var mode: Player.Mode` property to set the player's loop mode. `Player.Mode` has four types, `.normal`/`.shuffle`/`.repeat`/`.repeatAll`.
 
-> After a video/audio ends, `autoPlayNextWhilePlayingEnded` property will indicate whether to automatically play the next one.
+> After a video/audio ends, `actionAtItemEnd` property will indicate whether to automatically play the next one or just be paused.
